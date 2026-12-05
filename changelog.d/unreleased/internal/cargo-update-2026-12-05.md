@@ -1,0 +1,1 @@
+- **Cargo dependencies updated.** `cargo update` moves 1 crate(s) to their newest releases: `rustc-hash`.
