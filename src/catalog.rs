@@ -124,6 +124,12 @@ impl Catalog {
     }
 }
 
+// A server loads the catalogues once and shares them between threads.
+const _: () = {
+    const fn shared<T: Send + Sync>() {}
+    shared::<Catalogs>();
+};
+
 /// Every locale, with the source locale behind each of them.
 pub struct Catalogs {
     by_locale: HashMap<String, Catalog>,
