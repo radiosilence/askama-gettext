@@ -42,6 +42,7 @@ dependencies = [
  "icu_locale",
  "icu_locale_core",
  "icu_plurals",
+ "icu_provider",
  "polib",
  "thiserror",
 ]

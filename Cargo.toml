@@ -22,6 +22,9 @@ askama_parser = "0.16"
 icu_locale = "2"
 icu_locale_core = "2"
 icu_plurals = "2"
+# Without `sync` ICU4X holds its data in an Rc, and Catalogs, which a server
+# shares between threads, is neither Send nor Sync.
+icu_provider = { version = "2", default-features = false, features = ["sync"] }
 polib = "0.3"
 thiserror = "2"
 

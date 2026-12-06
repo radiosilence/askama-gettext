@@ -1,0 +1,1 @@
+- **`Catalogs` is `Send` and `Sync`.** The crate enables ICU4X's `sync` feature itself, so a server can share its catalogues between threads without another dependency happening to enable it.
