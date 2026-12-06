@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+### Fixed
+
+- **`Catalogs` is `Send` and `Sync`.** The crate enables ICU4X's `sync` feature itself, so a server can share its catalogues between threads without another dependency happening to enable it.
+
+### Internal
+
+- **Cargo dependencies updated.** `cargo update` moves 1 crate(s) to their newest releases: `rustc-hash`.
+
 ## 0.1.0
 
 The first release, extracted from [blit](https://github.com/radiosilence/blit), where it translates the site into 36 locales.
