@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="What CI checks: format, lint with warnings as errors, tests, docs, the MSRV"
+set -euo pipefail
+MSRV="$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)"
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
+cargo +${MSRV} check --locked --all-targets
+mise-tasks/changelog/_default --lint
+actionlint
