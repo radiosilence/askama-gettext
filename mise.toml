@@ -1,10 +1,9 @@
 [tools]
-# rustfmt and clippy for `just check`; the minimal profile leaves them out.
+# rustfmt and clippy for `mise run check`; the minimal profile leaves them out.
 rust = { version = "1", components = "rustfmt,clippy" }
-just = "latest"
-# Installs the pre-commit hook in lefthook.yml (`just hooks`).
+# Installs the pre-commit hook in lefthook.yml (`mise run setup:hooks`).
 lefthook = "latest"
-# Checks Cargo.lock against RustSec advisories (`just audit`). A prebuilt binary,
+# Checks Cargo.lock against RustSec advisories (`mise run audit`). A prebuilt binary,
 # so a cold CI cache does not compile it.
 cargo-deny = "0.20.2"
 # Lints .github/workflows; shellcheck checks the scripts in `run` steps.

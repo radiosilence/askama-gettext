@@ -120,13 +120,13 @@ Two things worth knowing:
 ## Development
 
 ```sh
-just check   # format, lint, tests, docs, MSRV
-just fmt
+mise run check   # format, lint, tests, docs, MSRV
+mise run fmt
 ```
 
 Every change adds a changelog fragment under `changelog.d/unreleased/<section>/`.
 `CHANGELOG.md` is generated from them (see `changelog.d/README.md`) and never edited
-by hand. `just release patch|minor|major` opens the release pull request, and
+by hand. `mise run release patch|minor|major` opens the release pull request, and
 merging it publishes the crate and the GitHub release.
 
 `.github/workflows/ci-cd.yml` ends in `Checks`, the one status the ruleset requires.
