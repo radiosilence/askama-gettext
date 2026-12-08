@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+### Internal
+
+- **Cargo dependencies updated.** `cargo update` moves 2 crate(s) to their newest releases: `memchr`, `serde_json`.
+
 ## 0.1.1
 
 ### Fixed

@@ -1,6 +1,6 @@
 [package]
 name = "askama_gettext"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.88"
 description = "gettext for Askama templates: __/__p/__n in the template, extraction via Askama's own parser, CLDR plural selection"
