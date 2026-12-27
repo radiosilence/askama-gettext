@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.3
+
+### Internal
+
+- **Shared release tasks.** `changelog`, `release` and a new `unreleased` (what is waiting to be released; exit 1 when nothing is) come from radiosilence/repo-tools at a pinned commit, in place of copies that had drifted.
+- **Shared tasks from repo-tools' main.** `changelog`, `unreleased`, `release`, `fmt`, `audit` and `setup:hooks` come from radiosilence/repo-tools as a whole directory, so new shared tasks arrive without a change here; a task of the same name here still wins.
+- **README pin moved by the shared release.** The `release:bump` hook that kept the README's dependency line in step is gone; the shared release does it.
+- **Dependencies are updated.** Every crate moves to its newest compatible release that is at least three days old.
+- **Pull requests skip the audit and builds.** Pull requests run formatting, lint and tests; the security audit, the MSRV check and the packaging dry run run on `main`.
+- **Git hooks shared from repo-tools.** `hk.pkl` replaces `lefthook.yml` and amends the hooks every Rust repository uses, so a fix to them reaches this one without a pull request. Commits now set unstaged changes aside while formatting, and check staged workflows and scripts with actionlint and shellcheck. Run `mise run setup:hooks` to install them.
+- **Lint passes on Rust 1.101.** `message.rs` keeps its tests last, as clippy now asks.
+- **Renovate alone updates dependencies.** Dependabot opened the same updates beside it.
+- **Only `main` can publish to crates.io.** The publish job runs in a GitHub environment that no other branch may use.
+
 ## 0.1.2
 
 ### Internal
