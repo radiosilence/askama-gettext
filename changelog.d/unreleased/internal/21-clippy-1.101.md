@@ -1,0 +1,1 @@
+- **Lint passes on Rust 1.101.** `message.rs` keeps its tests last, as clippy now asks.
