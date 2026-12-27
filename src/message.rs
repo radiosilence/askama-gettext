@@ -210,6 +210,50 @@ fn write_open(out: &mut String, element: &Element) {
     out.push('>');
 }
 
+/// A translated string with no markup in it.
+///
+/// Rendering it in a template escapes it, like any other value — which is what you
+/// want for text that came out of a catalogue. Use [`Markup`] when the English
+/// deliberately carries tags.
+#[derive(Clone)]
+pub struct Message {
+    text: String,
+    values: Vec<(String, String)>,
+}
+
+impl Message {
+    /// Wraps an already-translated string.
+    #[must_use]
+    pub fn new(text: impl Into<String>) -> Self {
+        Self {
+            text: text.into(),
+            values: Vec::new(),
+        }
+    }
+
+    /// Supplies a `%{name}` value.
+    #[must_use]
+    pub fn with(mut self, name: &str, value: impl Display) -> Self {
+        self.values.push((name.to_owned(), value.to_string()));
+        self
+    }
+}
+
+impl Display for Message {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.values.is_empty() {
+            return f.write_str(&self.text);
+        }
+
+        let values: Vec<(&str, &str)> = self
+            .values
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        f.write_str(&crate::interpolate::interpolate(&self.text, &values))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -305,49 +349,5 @@ mod tests {
             .link("cv", "/cv")
             .to_string();
         assert_eq!(out, r#"oops <a href="/cv">unclosed</a>"#);
-    }
-}
-
-/// A translated string with no markup in it.
-///
-/// Rendering it in a template escapes it, like any other value — which is what you
-/// want for text that came out of a catalogue. Use [`Markup`] when the English
-/// deliberately carries tags.
-#[derive(Clone)]
-pub struct Message {
-    text: String,
-    values: Vec<(String, String)>,
-}
-
-impl Message {
-    /// Wraps an already-translated string.
-    #[must_use]
-    pub fn new(text: impl Into<String>) -> Self {
-        Self {
-            text: text.into(),
-            values: Vec::new(),
-        }
-    }
-
-    /// Supplies a `%{name}` value.
-    #[must_use]
-    pub fn with(mut self, name: &str, value: impl Display) -> Self {
-        self.values.push((name.to_owned(), value.to_string()));
-        self
-    }
-}
-
-impl Display for Message {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.values.is_empty() {
-            return f.write_str(&self.text);
-        }
-
-        let values: Vec<(&str, &str)> = self
-            .values
-            .iter()
-            .map(|(k, v)| (k.as_str(), v.as_str()))
-            .collect();
-        f.write_str(&crate::interpolate::interpolate(&self.text, &values))
     }
 }
